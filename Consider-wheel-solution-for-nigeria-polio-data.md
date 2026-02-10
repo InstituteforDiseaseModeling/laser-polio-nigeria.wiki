@@ -115,6 +115,8 @@ Once authenticated, `pip` will automatically use your credentials for package in
 ## Code Proposal
 
 * attaches loading logic to file and presents as an accessible field of the `library`
+* does not require `bootstrap()` to copy the data to another file
+* does not require using the resulting folder to manually load the files
 
 ```python
 import importlib.resources as pkg_resources
