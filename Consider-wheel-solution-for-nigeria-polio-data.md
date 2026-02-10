@@ -145,9 +145,7 @@ class Loader:
 
     # override default __getattr__ to only load requested data into memory
     def __getattr__(self, name):
-        if name in self.__dict__:          # if the attribute exists in the source (data is already loaded)
-            return getattr(self, name)     # just return the existing attribute (field)
-        if name in self.data_sets:         # otherwise, if this is a known dataset
+        if name in self.data_sets:         # if this is a known dataset
             file_path, loader_func = self.data_sets[name]
             full_path = self.data_path / file_path
             data = loader_func(full_path)  # load the data using the specified loader function
